@@ -36,7 +36,7 @@ class Settings {
 			'bdaylove_widget_options',
 			'bdaylove_widget_id',
 			[
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => __NAMESPACE__ . '\sanitize_widget_id',
 			]
 		);
 
@@ -46,7 +46,7 @@ class Settings {
 			'bdaylove_script_url',
 			[
 				'sanitize_callback' => 'esc_url_raw',
-				'default'           => 'https://www.bday.love/embed.js',
+				'default'           => DEFAULT_SCRIPT_URL,
 			]
 		);
 
@@ -87,7 +87,7 @@ class Settings {
 
 		add_settings_field(
 			'bdaylove_auto_menu_button',
-			__( 'Add \'Book\' button to primary menu', 'bdaylove-widget' ),
+			__( 'Przycisk „Rezerwuj” w menu', 'bdaylove-widget' ),
 			[ $this, 'render_auto_menu_button_field' ],
 			'bdaylove-widget',
 			'bdaylove_widget_general_section'
@@ -163,6 +163,10 @@ class Settings {
 				border-bottom: 1px solid #f0f0f1;
 				font-size: 1.2em;
 			}
+			.bday-usage {
+				list-style: disc;
+				padding-left: 20px;
+			}
 			.form-table th {
 				font-weight: 500;
 			}
@@ -194,6 +198,15 @@ class Settings {
 						submit_button();
 						?>
 					</form>
+
+					<h2 style="margin-top: 30px;"><?php esc_html_e( 'Jak wstawić widget', 'bdaylove-widget' ); ?></h2>
+					<ul class="bday-usage">
+						<li><?php esc_html_e( 'W edytorze blokowym: bloki „Widget Bday Love” i „Przycisk rezerwacji Bday Love”.', 'bdaylove-widget' ); ?></li>
+						<li><code>[bday-love type="booking" mode="inline"]</code> <?php esc_html_e( '– widget w treści; mode="modal" pokazuje sam przycisk.', 'bdaylove-widget' ); ?></li>
+						<li><?php esc_html_e( 'Dostępne typy:', 'bdaylove-widget' ); ?> <code><?php echo esc_html( implode( ', ', WIDGET_TYPES ) ); ?></code></li>
+						<li><code>[bday-love-button label="Zarezerwuj urodziny"]</code> <?php esc_html_e( '– przycisk otwierający rezerwację.', 'bdaylove-widget' ); ?></li>
+						<li><?php esc_html_e( 'Dowolny przycisk lub pozycja menu z klasą CSS:', 'bdaylove-widget' ); ?> <code>trigger-bday-widget</code></li>
+					</ul>
 				</div>
 
 				<div class="bday-footer">
@@ -216,7 +229,7 @@ class Settings {
 			value="<?php echo esc_attr( $value ); ?>"
 			class="regular-text"
 		>
-		<p class="description"><?php esc_html_e( 'Wpisz tutaj swój identyfikator widgetu Bday Love.', 'bdaylove-widget' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Wklej identyfikator albo cały kod widgetu z panelu bday.love. Wspólny dla wszystkich widgetów poza dokumentem uczestnika.', 'bdaylove-widget' ); ?></p>
 		<?php
 	}
 
@@ -224,7 +237,7 @@ class Settings {
 	 * Render the 'bdaylove_script_url' field.
 	 */
 	public function render_script_url_field() {
-		$value = get_option( 'bdaylove_script_url', 'https://www.bday.love/embed.js' );
+		$value = get_script_url();
 		?>
 		<input
 			type="url"
@@ -251,6 +264,7 @@ class Settings {
 			>
 			<?php esc_html_e( 'Zaznacz, aby automatycznie dodać przycisk "Rezerwuj" do menu.', 'bdaylove-widget' ); ?>
 		</label>
+		<p class="description"><?php esc_html_e( 'Działa z głównym menu klasycznych motywów i wymaga domyślnego identyfikatora. W motywach blokowych wstaw do nagłówka blok „Przycisk rezerwacji Bday Love”.', 'bdaylove-widget' ); ?></p>
 		<?php
 	}
 }

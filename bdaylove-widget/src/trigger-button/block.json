@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bdaylove/trigger-button",
+	"version": "1.1.0",
+	"title": "Przycisk rezerwacji Bday Love",
+	"category": "widgets",
+	"icon": "button",
+	"description": "Przycisk, który otwiera rezerwację urodzin na pełnym ekranie.",
+	"keywords": [ "bday", "rezerwacja", "przycisk" ],
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"widgetId": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "bdaylove-widget",
+	"editorScript": "file:./index.js"
+}

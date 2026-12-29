@@ -2,11 +2,12 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "bday-love/widget",
-	"version": "1.0.0",
-	"title": "Bday Love Widget",
+	"version": "1.1.0",
+	"title": "Widget Bday Love",
 	"category": "widgets",
 	"icon": "calendar",
-	"description": "Display Bday Love widget.",
+	"description": "Rezerwacje urodzin, wydarzenia, bilety, karnety, wynajem sali lub dokument uczestnika z bday.love.",
+	"keywords": [ "bday", "rezerwacja", "urodziny" ],
 	"attributes": {
 		"widgetId": {
 			"type": "string"
@@ -14,10 +15,15 @@
 		"widgetMode": {
 			"type": "string",
 			"default": "inline"
+		},
+		"widgetType": {
+			"type": "string",
+			"default": "booking"
 		}
 	},
 	"supports": {
-		"html": false
+		"html": false,
+		"align": [ "wide", "full" ]
 	},
 	"textdomain": "bdaylove-widget",
 	"editorScript": "file:./index.js"
